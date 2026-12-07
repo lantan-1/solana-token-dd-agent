@@ -2,27 +2,27 @@
 
 - **Solana mint:** `EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm`
 - **CoinGecko id:** `dogwifcoin` [S3]
-- **Generated:** 2026-12-07T15:49:44.072Z by solana-token-dd-agent (autonomous, rule-based; no LLM, no manual input)
+- **Generated:** 2026-12-07T16:03:36.234Z by solana-token-dd-agent (autonomous, rule-based; no LLM, no manual input)
 - **Verdict:** **Lower risk profile** (rule score 0) — No rule-based red flags fired on the data retrieved. This is not investment advice; it means the checked dimensions look ordinary.
 
-> Data: Powered by CoinGecko — market and on-chain data via the CoinGecko API; supply, holder and authority state read directly from Solana mainnet via JSON-RPC. Every figure cites its source as [Sn]; the full source table is at the end. Figures that could not be retrieved are marked *unavailable* rather than estimated.
+> Data: Powered by CoinGecko — market, on-chain pool and holder data via the CoinGecko API; supply and authority state read directly from Solana mainnet via JSON-RPC. Every figure cites its source as [Sn]; the full source table is at the end. Figures that could not be retrieved are marked *unavailable* rather than estimated.
 
 ## 1. Market snapshot
 
 | Metric | Value |
 |---|---|
-| Price | $0.1265 [S3] |
-| Market cap | $126.41M (rank 189) [S3] |
-| Fully diluted valuation | $126.41M [S3] |
+| Price | $0.1259 [S3] |
+| Market cap | $125.81M (rank 191) [S3] |
+| Fully diluted valuation | $125.81M [S3] |
 | FDV / market cap | 1.00x [S3] |
-| 24h volume | $35.29M [S3] |
+| 24h volume | $35.02M [S3] |
 | Circulating / total supply | 998,926,392 / 998,926,392 WIF [S3] |
 | All-time high | $4.83 (-97.4% from ATH) [S3] |
-| Price change 24h / 7d / 30d | -0.7% / -7.7% / -21.3% [S3] |
+| Price change 24h / 7d / 30d | -1.8% / -7.6% / -21.5% [S3] |
 
 ## 2. Price history — last 30 days
 
-Over the 31 daily closes retrieved [S4]: change -21.6%, high $0.1612, low $0.1178, daily volatility 5.0%, maximum drawdown -27.0%.
+Over the 31 daily closes retrieved [S4]: change -21.9%, high $0.1612, low $0.1178, daily volatility 5.0%, maximum drawdown -27.0%.
 
 ## 3. Liquidity on Solana (on-chain pools)
 
@@ -30,17 +30,25 @@ Top pools by reserve [S5]:
 
 | Pool | DEX | Reserve (USD) | 24h volume | 24h txns |
 |---|---|---|---|---|
-| $WIF / SOL | raydium | $3.53M | $570.5K | 6,636 |
-| $WIF / SOL | orca | $90.4K | $249.6K | 16,317 |
-| wifout / $WIF | raydium | $20.4K | $3.3K | 47 |
+| $WIF / SOL | raydium | $3.52M | $562.7K | 6,588 |
+| $WIF / SOL | orca | $90.0K | $247.8K | 16,215 |
+| wifout / $WIF | raydium | $20.3K | $3.3K | 47 |
 | $WIF / SOL | orca | $11.4K | $416.53 | 149 |
-| $WIF / USDC | orca | $7.0K | $1.1K | 1,015 |
+| $WIF / USDC | orca | $7.0K | $1.0K | 1,002 |
 
-Total tracked reserve across the 20 returned pools: $3.70M.
+Total tracked reserve across the 20 returned pools: $3.68M.
 
 ## 4. Holder concentration (Solana mainnet)
 
-*unavailable — getTokenLargestAccounts / getTokenSupply failed on the configured RPC*
+Holder distribution from CoinGecko's on-chain `top_holders` endpoint [S7], which reports each top holder's share of total supply. The largest token *accounts* include exchange wallets, pool vaults and vesting contracts, so these shares are an **upper bound** on individual-holder concentration:
+
+| Scope | Share of supply |
+|---|---|
+| Largest account | 17.6% |
+| Top 5 accounts | 37.1% |
+| Top 10 accounts | 44.9% |
+
+Largest accounts: `51yZyDSn…` 17.6% · `9WzDXwBb…` 10.9% · `CMivUnnb…` 4.0% · `AVPKzX2Q…` 2.3% · `CBEADkb8…` 2.3%
 
 ## 5. Security flags — mint & freeze authority
 
@@ -52,7 +60,7 @@ Read from the mint account itself [S8]:
 
 ## 6. Peer comparison
 
-Primary CoinGecko category: **Meme**. Across 29 other tokens in the category [S10], the median FDV/market-cap ratio is 1.00x (this token: 1.00x) and the median daily volume/market-cap turnover is 3.94% (this token: 27.92%). Medians are used so a few outlier peers cannot skew the comparison.
+Primary CoinGecko category: **Meme**. Across 29 other tokens in the category [S10], the median FDV/market-cap ratio is 1.00x (this token: 1.00x) and the median daily volume/market-cap turnover is 3.92% (this token: 27.83%). Medians are used so a few outlier peers cannot skew the comparison.
 
 ## 7. Rule-based findings
 
@@ -64,16 +72,16 @@ Primary CoinGecko category: **Meme**. Across 29 other tokens in the category [S1
 
 | ID | Source | Endpoint / call | Retrieved (UTC) | Status |
 |---|---|---|---|---|
-| S1 | CoinGecko API | `/search?query=WIF` | 2026-12-07T15:48:57.609Z | ok |
-| S2 | CoinGecko API | `/coins/dogwifcoin?localization=false&tickers=false&market_data=true&community_data=false&developer_data=false` | 2026-12-07T15:49:04.387Z | ok |
-| S3 | CoinGecko API | `/coins/dogwifcoin?localization=false&tickers=false&market_data=true&community_data=false&developer_data=false` | 2026-12-07T15:49:10.615Z | ok |
-| S4 | CoinGecko API | `/coins/dogwifcoin/market_chart?vs_currency=usd&days=30` | 2026-12-07T15:49:17.272Z | ok |
-| S5 | GeckoTerminal API (CoinGecko on-chain data) | `/networks/solana/tokens/EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm/pools?page=1` | 2026-12-07T15:49:18.797Z | ok |
-| S6 | Solana JSON-RPC | `getTokenSupply(EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm)` | 2026-12-07T15:49:19.760Z | ok |
-| S7 | Solana JSON-RPC | `getTokenLargestAccounts(EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm)` | 2026-12-07T15:49:31.795Z | FAILED — HTTP 521 |
-| S8 | Solana JSON-RPC | `getAccountInfo(EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm)` | 2026-12-07T15:49:32.737Z | ok |
-| S9 | CoinGecko API | `/coins/markets?vs_currency=usd&category=meme&order=market_cap_desc&per_page=30&page=1&price_change_percentage=24h` | 2026-12-07T15:49:43.248Z | FAILED — HTTP 404 |
-| S10 | CoinGecko API | `/coins/markets?vs_currency=usd&category=meme-token&order=market_cap_desc&per_page=30&page=1&price_change_percentage=24h` | 2026-12-07T15:49:44.071Z | ok |
+| S1 | CoinGecko API | `/search?query=WIF` | 2026-12-07T16:03:18.550Z | ok |
+| S2 | CoinGecko API | `/coins/dogwifcoin?localization=false&tickers=false&market_data=true&community_data=false&developer_data=false` | 2026-12-07T16:03:19.391Z | ok |
+| S3 | CoinGecko API | `/coins/dogwifcoin?localization=false&tickers=false&market_data=true&community_data=false&developer_data=false` | 2026-12-07T16:03:20.413Z | ok |
+| S4 | CoinGecko API | `/coins/dogwifcoin/market_chart?vs_currency=usd&days=30` | 2026-12-07T16:03:21.756Z | ok |
+| S5 | CoinGecko API | `/onchain/networks/solana/tokens/EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm/pools?page=1` | 2026-12-07T16:03:23.015Z | ok |
+| S6 | Solana JSON-RPC | `getTokenSupply(EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm)` | 2026-12-07T16:03:23.658Z | ok |
+| S7 | CoinGecko API | `/onchain/networks/solana/tokens/EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm/top_holders` | 2026-12-07T16:03:24.132Z | ok |
+| S8 | Solana JSON-RPC | `getAccountInfo(EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm)` | 2026-12-07T16:03:24.204Z | ok |
+| S9 | CoinGecko API | `/coins/markets?vs_currency=usd&category=meme&order=market_cap_desc&per_page=30&page=1&price_change_percentage=24h` | 2026-12-07T16:03:35.192Z | FAILED — HTTP 404 |
+| S10 | CoinGecko API | `/coins/markets?vs_currency=usd&category=meme-token&order=market_cap_desc&per_page=30&page=1&price_change_percentage=24h` | 2026-12-07T16:03:36.233Z | ok |
 
 ---
 Powered by CoinGecko. On-chain pool data: CoinGecko On-Chain API / GeckoTerminal. Chain state: Solana mainnet JSON-RPC. Generated by solana-token-dd-agent.

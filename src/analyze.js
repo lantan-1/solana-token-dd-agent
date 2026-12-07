@@ -77,7 +77,9 @@ export function concentration(largest, totalSupplyUi) {
   const share = (n) =>
     (sorted.slice(0, n).reduce((a, x) => a + x.uiAmount, 0) / totalSupplyUi) * 100;
   return {
+    source: "rpc",
     accounts: sorted.length,
+    topN: Math.min(20, sorted.length),
     top1Pct: share(1),
     top5Pct: share(5),
     top10Pct: share(10),
@@ -85,6 +87,30 @@ export function concentration(largest, totalSupplyUi) {
     largest: sorted.slice(0, 5).map((x) => ({
       address: x.address,
       pct: (x.uiAmount / totalSupplyUi) * 100,
+    })),
+  };
+}
+
+// --- Holder concentration (CoinGecko on-chain /top_holders) ------------------
+// The endpoint returns each top holder's share of total supply directly, so
+// concentration is a plain sum of the reported percentages. Same caveat as
+// the RPC path: holder accounts include exchanges, pool vaults and vesting
+// contracts, so shares are an upper bound on individual-holder concentration.
+export function concentrationFromHolders(holders) {
+  if (!holders?.length) return null;
+  const sorted = [...holders].sort((a, b) => b.percentage - a.percentage);
+  const share = (n) => sorted.slice(0, n).reduce((a, x) => a + x.percentage, 0);
+  return {
+    source: "coingecko",
+    accounts: sorted.length,
+    topN: Math.min(20, sorted.length),
+    top1Pct: share(1),
+    top5Pct: share(5),
+    top10Pct: share(10),
+    top20Pct: share(Math.min(20, sorted.length)),
+    largest: sorted.slice(0, 5).map((x) => ({
+      address: x.address,
+      pct: x.percentage,
     })),
   };
 }

@@ -123,6 +123,31 @@ export class CoinGecko {
     }
     return await geckoTerminalToken(this.prov, mint);
   }
+
+  // Top token holders with each holder's share of total supply, from
+  // CoinGecko's on-chain API (Analyst/Pro key). This is the primary source
+  // for holder concentration: the free public Solana RPC rate-limits
+  // getTokenLargestAccounts per-method, while this endpoint is built for it.
+  // Returns null without a key or on failure (caller falls back to RPC).
+  async solanaTopHolders(mint) {
+    if (!this.key) return null;
+    const data = await this.get(
+      "onchain-top-holders",
+      `/onchain/networks/solana/tokens/${mint}/top_holders`,
+      "CoinGecko on-chain endpoint"
+    );
+    const holders = data?.data?.attributes?.holders;
+    if (!Array.isArray(holders) || !holders.length) return null;
+    return holders
+      .map((h) => ({
+        address: h.address,
+        amount: num(h.amount),
+        percentage: num(h.percentage),
+        label: h.label ?? null,
+      }))
+      .filter((h) => h.address && h.percentage != null)
+      .sort((a, b) => b.percentage - a.percentage);
+  }
 }
 
 function normalizePools(rows) {

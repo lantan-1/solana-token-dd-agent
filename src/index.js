@@ -7,7 +7,8 @@
 //   1. CoinGecko market snapshot            (/coins/{id})
 //   2. CoinGecko 30-day price history        (/coins/{id}/market_chart)
 //   3. Solana on-chain pools & liquidity     (CoinGecko on-chain / GeckoTerminal)
-//   4. Holder concentration                  (Solana RPC getTokenLargestAccounts)
+//   4. Holder concentration                  (CoinGecko on-chain top_holders;
+//                                             fallback: Solana RPC getTokenLargestAccounts)
 //   5. Mint & freeze authority               (Solana RPC getAccountInfo)
 //   6. Same-category peer medians            (/coins/markets?category=...)
 // and writes a memo (memo.md + memo.html + data.json) in which every figure
@@ -18,7 +19,7 @@ import { readFileSync, existsSync, mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { CoinGecko, Provenance } from "./coingecko.js";
 import { SolanaRpc } from "./solana.js";
-import { historyStats, concentration, peerStats, riskFlags, verdict } from "./analyze.js";
+import { historyStats, concentration, concentrationFromHolders, peerStats, riskFlags, verdict } from "./analyze.js";
 import { renderMemo, renderHtml } from "./memo.js";
 
 // Tiny .env loader (no dependencies).
@@ -116,13 +117,18 @@ async function main() {
   if (pools?.length) ok(`${pools.length} pools; deepest reserve $${Math.round(Math.max(...pools.map((p) => p.reserveUsd || 0))).toLocaleString()}`);
   else fail("pool data");
 
-  // --- Step 5: Solana RPC — supply, holders, authorities ----------------------
-  step(5, "Reading Solana mainnet state (supply, largest accounts, mint authority)");
+  // --- Step 5: holders (CoinGecko on-chain, RPC fallback) + authorities -------
+  step(5, "Reading holder distribution and Solana mainnet state (supply, mint authority)");
   const supply = await rpc.tokenSupply(mint);
-  const largest = await rpc.largestAccounts(mint);
+  let conc = null;
+  const holders = await cg.solanaTopHolders(mint);
+  if (holders) conc = concentrationFromHolders(holders);
+  if (!conc) {
+    const largest = await rpc.largestAccounts(mint);
+    conc = concentration(largest, supply?.uiAmount);
+  }
   const mintInfo = await rpc.mintInfo(mint);
-  const conc = concentration(largest, supply?.uiAmount);
-  if (conc) ok(`top 10 accounts hold ${conc.top10Pct.toFixed(1)}% of supply (upper bound)`);
+  if (conc) ok(`top 10 accounts hold ${conc.top10Pct.toFixed(1)}% of supply (upper bound, via ${conc.source === "coingecko" ? "CoinGecko on-chain top_holders" : "Solana RPC"})`);
   else fail("holder concentration");
   if (mintInfo) ok(`mint authority ${mintInfo.mintAuthority ? "LIVE" : "revoked"} · freeze authority ${mintInfo.freezeAuthority ? "LIVE" : "revoked"}`);
   else fail("mint account info");

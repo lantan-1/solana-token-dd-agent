@@ -53,9 +53,11 @@ Pre-generated examples from real runs are in [`examples/`](examples/) (JUP, WIF,
    computed from daily closes.
 3. **Liquidity on Solana** — top pools by reserve (DEX, reserve, 24h volume, tx count)
    and total tracked pool liquidity.
-4. **Holder concentration** — top 1/5/10/20 token-account shares of supply, read from
-   the chain itself, with the caveat printed in the memo that the largest *accounts*
-   include exchanges, pool vaults and vesting contracts (so shares are an upper bound).
+4. **Holder concentration** — top 1/5/10/20 holder shares of supply, from CoinGecko's
+   on-chain `top_holders` endpoint when a key is configured (Solana RPC
+   `getTokenLargestAccounts` as fallback), with the caveat printed in the memo that the
+   largest *accounts* include exchanges, pool vaults and vesting contracts (so shares
+   are an upper bound).
 5. **Security flags** — whether the **mint authority** (can create new supply) and the
    **freeze authority** (can freeze your account) are still live, read from the mint
    account itself.
@@ -80,6 +82,7 @@ CoinGecko data is the core of the product; the agent calls these endpoints on ev
 | `GET /coins/markets?category={category}` | Same-category peers → median FDV/MCap & turnover |
 | `GET /onchain/networks/solana/tokens/{mint}` | On-chain token info (Analyst/Pro or Demo key) |
 | `GET /onchain/networks/solana/tokens/{mint}/pools` | Solana pool liquidity (Analyst/Pro or Demo key) |
+| `GET /onchain/networks/solana/tokens/{mint}/top_holders` | Top holder distribution — each holder's share of total supply → holder concentration (Analyst/Pro key) |
 
 Key handling (see `.env.example`):
 
@@ -100,10 +103,10 @@ headers).
 Solana is not a logo on the page — the agent reads mainnet state directly:
 
 - **JSON-RPC `getTokenSupply`** — the token's true on-chain supply.
-- **JSON-RPC `getTokenLargestAccounts`** — the 20 largest token accounts, the basis of
-  the holder-concentration section. (The public cluster API rate-limits this method
-  hard; the client walks several public endpoints and honours `SOLANA_RPC_URL` if you
-  set your own RPC — recommended for production use.)
+- **JSON-RPC `getTokenLargestAccounts`** — the 20 largest token accounts; the fallback
+  source for the holder-concentration section when no CoinGecko key is configured.
+  (The public cluster API rate-limits this method hard; the client walks several
+  public endpoints and honours `SOLANA_RPC_URL` if you set your own RPC.)
 - **JSON-RPC `getAccountInfo` (jsonParsed)** — the mint account itself: mint authority,
   freeze authority, decimals. This is the only authoritative source for the security
   section; no third-party "audit" label is trusted instead.
@@ -114,9 +117,11 @@ Solana is not a logo on the page — the agent reads mainnet state directly:
 
 - Public (keyless) CoinGecko is slow by design: the agent throttles to ~1 call / 6.5 s.
   A key removes most of the wait.
-- `getTokenLargestAccounts` can fail on free public RPCs (per-method rate limits). When
-  it does, the memo says so and the verdict is computed from the remaining dimensions —
-  set `SOLANA_RPC_URL` to a dedicated endpoint for reliable holder data.
+- Holder concentration comes from CoinGecko's on-chain `top_holders` endpoint when a
+  key is configured. Keyless runs fall back to `getTokenLargestAccounts`, which can
+  fail on free public RPCs (per-method rate limits); when both paths fail, the memo
+  says so and the verdict is computed from the remaining dimensions — set
+  `SOLANA_RPC_URL` to a dedicated endpoint for reliable keyless holder data.
 - The memo is an automated data summary, **not investment advice**.
 
 ## Attribution

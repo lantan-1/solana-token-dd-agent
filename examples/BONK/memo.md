@@ -2,27 +2,27 @@
 
 - **Solana mint:** `DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263`
 - **CoinGecko id:** `bonk` [S2]
-- **Generated:** 2026-12-07T15:50:17.462Z by solana-token-dd-agent (autonomous, rule-based; no LLM, no manual input)
+- **Generated:** 2026-12-07T16:03:53.123Z by solana-token-dd-agent (autonomous, rule-based; no LLM, no manual input)
 - **Verdict:** **Moderate risk profile** (rule score 1) — A few dimensions deserve attention before any exposure.
 
-> Data: Powered by CoinGecko — market and on-chain data via the CoinGecko API; supply, holder and authority state read directly from Solana mainnet via JSON-RPC. Every figure cites its source as [Sn]; the full source table is at the end. Figures that could not be retrieved are marked *unavailable* rather than estimated.
+> Data: Powered by CoinGecko — market, on-chain pool and holder data via the CoinGecko API; supply and authority state read directly from Solana mainnet via JSON-RPC. Every figure cites its source as [Sn]; the full source table is at the end. Figures that could not be retrieved are marked *unavailable* rather than estimated.
 
 ## 1. Market snapshot
 
 | Metric | Value |
 |---|---|
-| Price | $0.000001970 [S2] |
-| Market cap | $173.11M (rank 155) [S2] |
-| Fully diluted valuation | $173.11M [S2] |
+| Price | $0.000001960 [S2] |
+| Market cap | $172.21M (rank 155) [S2] |
+| Fully diluted valuation | $172.21M [S2] |
 | FDV / market cap | 1.00x [S2] |
-| 24h volume | $23.63M [S2] |
+| 24h volume | $23.45M [S2] |
 | Circulating / total supply | 87,994,262,385,325 / 87,994,262,403,094 BONK [S2] |
 | All-time high | $0.00005825 (-96.6% from ATH) [S2] |
-| Price change 24h / 7d / 30d | +4.4% / -5.2% / -30.1% [S2] |
+| Price change 24h / 7d / 30d | +3.9% / -5.7% / -30.0% [S2] |
 
 ## 2. Price history — last 30 days
 
-Over the 31 daily closes retrieved [S3]: change -29.6%, high $0.000002816, low $0.000001729, daily volatility 5.5%, maximum drawdown -38.6%.
+Over the 31 daily closes retrieved [S3]: change -30.1%, high $0.000002816, low $0.000001729, daily volatility 5.5%, maximum drawdown -38.6%.
 
 ## 3. Liquidity on Solana (on-chain pools)
 
@@ -30,17 +30,25 @@ Top pools by reserve [S4]:
 
 | Pool | DEX | Reserve (USD) | 24h volume | 24h txns |
 |---|---|---|---|---|
-| Bonk / SOL | orca | $191.3K | $312.8K | 13,469 |
-| Bonk / USDC | meteora | $188.5K | $212.1K | 2,393 |
-| Bonk / SOL | orca | $82.7K | $741.63 | 183 |
-| Bonk / USDC | zerofi | $62.3K | $231.6K | 3,322 |
-| Bonk / SOL | orca | $49.3K | $7.9K | 924 |
+| Bonk / SOL | orca | $190.5K | $316.1K | 13,606 |
+| Bonk / USDC | meteora | $187.9K | $213.6K | 2,470 |
+| Bonk / SOL | orca | $82.5K | $741.63 | 183 |
+| Bonk / USDC | zerofi | $62.2K | $231.7K | 3,327 |
+| Bonk / SOL | orca | $49.1K | $7.8K | 918 |
 
-Total tracked reserve across the 20 returned pools: $748.4K.
+Total tracked reserve across the 20 returned pools: $749.0K.
 
 ## 4. Holder concentration (Solana mainnet)
 
-*unavailable — getTokenLargestAccounts / getTokenSupply failed on the configured RPC*
+Holder distribution from CoinGecko's on-chain `top_holders` endpoint [S6], which reports each top holder's share of total supply. The largest token *accounts* include exchange wallets, pool vaults and vesting contracts, so these shares are an **upper bound** on individual-holder concentration:
+
+| Scope | Share of supply |
+|---|---|
+| Largest account | 10.4% |
+| Top 5 accounts | 31.9% |
+| Top 10 accounts | 40.8% |
+
+Largest accounts: `51yZyDSn…` 10.4% · `9WzDXwBb…` 9.5% · `5Lnceirz…` 6.0% · `3B7XAQrL…` 3.1% · `8Mm46Csq…` 3.0%
 
 ## 5. Security flags — mint & freeze authority
 
@@ -52,11 +60,11 @@ Read from the mint account itself [S7]:
 
 ## 6. Peer comparison
 
-Primary CoinGecko category: **Meme**. Across 29 other tokens in the category [S9], the median FDV/market-cap ratio is 1.00x (this token: 1.00x) and the median daily volume/market-cap turnover is 3.94% (this token: 13.65%). Medians are used so a few outlier peers cannot skew the comparison.
+Primary CoinGecko category: **Meme**. Across 29 other tokens in the category [S9], the median FDV/market-cap ratio is 1.00x (this token: 1.00x) and the median daily volume/market-cap turnover is 3.92% (this token: 13.61%). Medians are used so a few outlier peers cannot skew the comparison.
 
 ## 7. Rule-based findings
 
-- **[medium]** Total Solana pool liquidity tracked is $748.4K.
+- **[medium]** Total Solana pool liquidity tracked is $749.0K.
 
 **Verdict: Moderate risk profile.** A few dimensions deserve attention before any exposure. This memo is an automated data summary, not investment advice.
 
@@ -64,15 +72,15 @@ Primary CoinGecko category: **Meme**. Across 29 other tokens in the category [S9
 
 | ID | Source | Endpoint / call | Retrieved (UTC) | Status |
 |---|---|---|---|---|
-| S1 | GeckoTerminal API (CoinGecko on-chain data) | `/networks/solana/tokens/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263` | 2026-12-07T15:49:44.950Z | ok |
-| S2 | CoinGecko API | `/coins/bonk?localization=false&tickers=false&market_data=true&community_data=false&developer_data=false` | 2026-12-07T15:49:45.586Z | ok |
-| S3 | CoinGecko API | `/coins/bonk/market_chart?vs_currency=usd&days=30` | 2026-12-07T15:49:52.054Z | ok |
-| S4 | GeckoTerminal API (CoinGecko on-chain data) | `/networks/solana/tokens/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263/pools?page=1` | 2026-12-07T15:49:52.589Z | ok |
-| S5 | Solana JSON-RPC | `getTokenSupply(DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263)` | 2026-12-07T15:49:53.434Z | ok |
-| S6 | Solana JSON-RPC | `getTokenLargestAccounts(DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263)` | 2026-12-07T15:50:05.538Z | FAILED — HTTP 521 |
-| S7 | Solana JSON-RPC | `getAccountInfo(DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263)` | 2026-12-07T15:50:06.351Z | ok |
-| S8 | CoinGecko API | `/coins/markets?vs_currency=usd&category=meme&order=market_cap_desc&per_page=30&page=1&price_change_percentage=24h` | 2026-12-07T15:50:16.921Z | FAILED — HTTP 404 |
-| S9 | CoinGecko API | `/coins/markets?vs_currency=usd&category=meme-token&order=market_cap_desc&per_page=30&page=1&price_change_percentage=24h` | 2026-12-07T15:50:17.461Z | ok |
+| S1 | CoinGecko API | `/onchain/networks/solana/tokens/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263` | 2026-12-07T16:03:37.191Z | ok |
+| S2 | CoinGecko API | `/coins/bonk?localization=false&tickers=false&market_data=true&community_data=false&developer_data=false` | 2026-12-07T16:03:37.912Z | ok |
+| S3 | CoinGecko API | `/coins/bonk/market_chart?vs_currency=usd&days=30` | 2026-12-07T16:03:39.112Z | ok |
+| S4 | CoinGecko API | `/onchain/networks/solana/tokens/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263/pools?page=1` | 2026-12-07T16:03:40.351Z | ok |
+| S5 | Solana JSON-RPC | `getTokenSupply(DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263)` | 2026-12-07T16:03:41.118Z | ok |
+| S6 | CoinGecko API | `/onchain/networks/solana/tokens/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263/top_holders` | 2026-12-07T16:03:41.454Z | ok |
+| S7 | Solana JSON-RPC | `getAccountInfo(DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263)` | 2026-12-07T16:03:41.562Z | ok |
+| S8 | CoinGecko API | `/coins/markets?vs_currency=usd&category=meme&order=market_cap_desc&per_page=30&page=1&price_change_percentage=24h` | 2026-12-07T16:03:52.457Z | FAILED — HTTP 404 |
+| S9 | CoinGecko API | `/coins/markets?vs_currency=usd&category=meme-token&order=market_cap_desc&per_page=30&page=1&price_change_percentage=24h` | 2026-12-07T16:03:53.122Z | ok |
 
 ---
 Powered by CoinGecko. On-chain pool data: CoinGecko On-Chain API / GeckoTerminal. Chain state: Solana mainnet JSON-RPC. Generated by solana-token-dd-agent.

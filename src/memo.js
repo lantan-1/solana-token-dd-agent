@@ -33,7 +33,7 @@ export function renderMemo(d) {
   m.push(`- **Generated:** ${d.generatedAt} by solana-token-dd-agent (autonomous, rule-based; no LLM, no manual input)`);
   m.push(`- **Verdict:** **${d.verdict.tier}** (rule score ${d.score}) — ${d.verdict.note}`);
   m.push("");
-  m.push(`> Data: Powered by CoinGecko — market and on-chain data via the CoinGecko API; supply, holder and authority state read directly from Solana mainnet via JSON-RPC. Every figure cites its source as [Sn]; the full source table is at the end. Figures that could not be retrieved are marked *unavailable* rather than estimated.`);
+  m.push(`> Data: Powered by CoinGecko — market, on-chain pool and holder data via the CoinGecko API; supply and authority state read directly from Solana mainnet via JSON-RPC. Every figure cites its source as [Sn]; the full source table is at the end. Figures that could not be retrieved are marked *unavailable* rather than estimated.`);
   m.push("");
 
   m.push("## 1. Market snapshot");
@@ -79,18 +79,24 @@ export function renderMemo(d) {
   m.push("## 4. Holder concentration (Solana mainnet)");
   m.push("");
   if (d.conc) {
-    m.push(`Read directly from Solana RPC${src("rpc-largest")}${src("rpc-supply")}. The largest token *accounts* include exchange wallets, pool vaults and vesting contracts, so these shares are an **upper bound** on individual-holder concentration:`);
+    if (d.conc.source === "coingecko") {
+      m.push(`Holder distribution from CoinGecko's on-chain \`top_holders\` endpoint${src("onchain-top-holders")}, which reports each top holder's share of total supply. The largest token *accounts* include exchange wallets, pool vaults and vesting contracts, so these shares are an **upper bound** on individual-holder concentration:`);
+    } else {
+      m.push(`Read directly from Solana RPC${src("rpc-largest")}${src("rpc-supply")}. The largest token *accounts* include exchange wallets, pool vaults and vesting contracts, so these shares are an **upper bound** on individual-holder concentration:`);
+    }
     m.push("");
     m.push(`| Scope | Share of supply |`);
     m.push(`|---|---|`);
     m.push(`| Largest account | ${d.conc.top1Pct.toFixed(1)}% |`);
     m.push(`| Top 5 accounts | ${d.conc.top5Pct.toFixed(1)}% |`);
     m.push(`| Top 10 accounts | ${d.conc.top10Pct.toFixed(1)}% |`);
-    m.push(`| Top ${d.conc.accounts} accounts (all returned) | ${d.conc.top20Pct.toFixed(1)}% |`);
+    if ((d.conc.topN ?? d.conc.accounts) !== 10) {
+      m.push(`| Top ${d.conc.topN ?? d.conc.accounts} accounts | ${d.conc.top20Pct.toFixed(1)}% |`);
+    }
     m.push("");
     m.push(`Largest accounts: ${d.conc.largest.map((x) => `\`${x.address.slice(0, 8)}…\` ${x.pct.toFixed(1)}%`).join(" · ")}`);
   } else {
-    m.push(miss("getTokenLargestAccounts / getTokenSupply failed on the configured RPC"));
+    m.push(miss("CoinGecko top_holders unavailable and getTokenLargestAccounts / getTokenSupply failed on the configured RPC"));
   }
   m.push("");
 
