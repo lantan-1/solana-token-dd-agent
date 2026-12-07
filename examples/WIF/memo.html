@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Due-Diligence Memo — dogwifhat (WIF)</title>
+<style>
+body{font-family:Arial,Helvetica,sans-serif;max-width:860px;margin:32px auto;padding:0 20px;color:#111;line-height:1.55}
+h1{font-size:26px}h2{font-size:19px;margin-top:28px;border-bottom:2px solid #9945FF;padding-bottom:4px}
+table{border-collapse:collapse;width:100%;margin:10px 0}th,td{border:1px solid #ccc;padding:6px 8px;text-align:left;font-size:14px}
+th{background:#f3f0ff}code{background:#f4f4f5;padding:1px 4px;border-radius:3px;font-size:12px;word-break:break-all}td{word-break:break-word}
+blockquote{background:#f8fafc;border-left:4px solid #14F195;padding:8px 12px;margin:12px 0}
+.src{color:#7c3aed;font-size:10px}
+footer{margin-top:36px;border-top:1px solid #ddd;padding-top:10px;font-size:13px;color:#444}
+</style></head><body>
+<div><svg viewBox="0 0 680 120" width="100%" role="img" aria-label="30 day price chart"><polyline points="0.0,8.0 22.7,24.1 45.3,17.1 68.0,18.6 90.7,22.5 113.3,30.0 136.0,41.4 158.7,92.7 181.3,72.6 204.0,71.9 226.7,70.5 249.3,82.2 272.0,79.7 294.7,102.3 317.3,112.0 340.0,106.9 362.7,97.2 385.3,102.8 408.0,94.3 430.7,67.1 453.3,51.6 476.0,69.1 498.7,71.3 521.3,60.2 544.0,66.5 566.7,62.6 589.3,65.5 612.0,108.9 634.7,110.6 657.3,90.0 680.0,91.4" fill="none" stroke="#dc2626" stroke-width="2"/></svg></div>
+<h1>Due-Diligence Memo: dogwifhat (WIF)</h1>
+<ul><li><strong>Solana mint:</strong> <code>EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm</code></li>
+<li><strong>CoinGecko id:</strong> <code>dogwifcoin</code> <sup class="src">[S3]</sup></li>
+<li><strong>Generated:</strong> 2026-12-07T15:49:44.072Z by solana-token-dd-agent (autonomous, rule-based; no LLM, no manual input)</li>
+<li><strong>Verdict:</strong> <strong>Lower risk profile</strong> (rule score 0) — No rule-based red flags fired on the data retrieved. This is not investment advice; it means the checked dimensions look ordinary.</li>
+</ul><blockquote>Data: Powered by CoinGecko — market and on-chain data via the CoinGecko API; supply, holder and authority state read directly from Solana mainnet via JSON-RPC. Every figure cites its source as [Sn]; the full source table is at the end. Figures that could not be retrieved are marked *unavailable* rather than estimated.</blockquote>
+<h2>1. Market snapshot</h2>
+<table><thead><tr><th>Metric</th><th>Value</th></tr></thead><tbody><tr><td>Price</td><td>$0.1265 <sup class="src">[S3]</sup></td></tr><tr><td>Market cap</td><td>$126.41M (rank 189) <sup class="src">[S3]</sup></td></tr><tr><td>Fully diluted valuation</td><td>$126.41M <sup class="src">[S3]</sup></td></tr><tr><td>FDV / market cap</td><td>1.00x <sup class="src">[S3]</sup></td></tr><tr><td>24h volume</td><td>$35.29M <sup class="src">[S3]</sup></td></tr><tr><td>Circulating / total supply</td><td>998,926,392 / 998,926,392 WIF <sup class="src">[S3]</sup></td></tr><tr><td>All-time high</td><td>$4.83 (-97.4% from ATH) <sup class="src">[S3]</sup></td></tr><tr><td>Price change 24h / 7d / 30d</td><td>-0.7% / -7.7% / -21.3% <sup class="src">[S3]</sup></td></tr></tbody></table>
+<h2>2. Price history — last 30 days</h2>
+<p>Over the 31 daily closes retrieved <sup class="src">[S4]</sup>: change -21.6%, high $0.1612, low $0.1178, daily volatility 5.0%, maximum drawdown -27.0%.</p>
+<h2>3. Liquidity on Solana (on-chain pools)</h2>
+<p>Top pools by reserve <sup class="src">[S5]</sup>:</p>
+<table><thead><tr><th>Pool</th><th>DEX</th><th>Reserve (USD)</th><th>24h volume</th><th>24h txns</th></tr></thead><tbody><tr><td>$WIF / SOL</td><td>raydium</td><td>$3.53M</td><td>$570.5K</td><td>6,636</td></tr><tr><td>$WIF / SOL</td><td>orca</td><td>$90.4K</td><td>$249.6K</td><td>16,317</td></tr><tr><td>wifout / $WIF</td><td>raydium</td><td>$20.4K</td><td>$3.3K</td><td>47</td></tr><tr><td>$WIF / SOL</td><td>orca</td><td>$11.4K</td><td>$416.53</td><td>149</td></tr><tr><td>$WIF / USDC</td><td>orca</td><td>$7.0K</td><td>$1.1K</td><td>1,015</td></tr></tbody></table>
+Total tracked reserve across the 20 returned pools: $3.70M.
+<h2>4. Holder concentration (Solana mainnet)</h2>
+<p>*unavailable — getTokenLargestAccounts / getTokenSupply failed on the configured RPC*</p>
+<h2>5. Security flags — mint & freeze authority</h2>
+<p>Read from the mint account itself <sup class="src">[S8]</sup>:</p>
+<ul><li><strong>Mint authority:</strong> none (revoked — supply is fixed)</li>
+<li><strong>Freeze authority:</strong> none (revoked — accounts cannot be frozen by the issuer)</li>
+<li><strong>Decimals:</strong> 6</li>
+</ul><h2>6. Peer comparison</h2>
+<p>Primary CoinGecko category: <strong>Meme</strong>. Across 29 other tokens in the category <sup class="src">[S10]</sup>, the median FDV/market-cap ratio is 1.00x (this token: 1.00x) and the median daily volume/market-cap turnover is 3.94% (this token: 27.92%). Medians are used so a few outlier peers cannot skew the comparison.</p>
+<h2>7. Rule-based findings</h2>
+<ul><li>No red-flag rules fired on the data retrieved.</li>
+</ul><p><strong>Verdict: Lower risk profile.</strong> No rule-based red flags fired on the data retrieved. This is not investment advice; it means the checked dimensions look ordinary. This memo is an automated data summary, not investment advice.</p>
+<h2>Sources</h2>
+<table><thead><tr><th>ID</th><th>Source</th><th>Endpoint / call</th><th>Retrieved (UTC)</th><th>Status</th></tr></thead><tbody><tr><td>S1</td><td>CoinGecko API</td><td><code>/search?query=WIF</code></td><td>2026-12-07T15:48:57.609Z</td><td>ok</td></tr><tr><td>S2</td><td>CoinGecko API</td><td><code>/coins/dogwifcoin?localization=false&tickers=false&market_data=true&community_data=false&developer_data=false</code></td><td>2026-12-07T15:49:04.387Z</td><td>ok</td></tr><tr><td>S3</td><td>CoinGecko API</td><td><code>/coins/dogwifcoin?localization=false&tickers=false&market_data=true&community_data=false&developer_data=false</code></td><td>2026-12-07T15:49:10.615Z</td><td>ok</td></tr><tr><td>S4</td><td>CoinGecko API</td><td><code>/coins/dogwifcoin/market_chart?vs_currency=usd&days=30</code></td><td>2026-12-07T15:49:17.272Z</td><td>ok</td></tr><tr><td>S5</td><td>GeckoTerminal API (CoinGecko on-chain data)</td><td><code>/networks/solana/tokens/EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm/pools?page=1</code></td><td>2026-12-07T15:49:18.797Z</td><td>ok</td></tr><tr><td>S6</td><td>Solana JSON-RPC</td><td><code>getTokenSupply(EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm)</code></td><td>2026-12-07T15:49:19.760Z</td><td>ok</td></tr><tr><td>S7</td><td>Solana JSON-RPC</td><td><code>getTokenLargestAccounts(EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm)</code></td><td>2026-12-07T15:49:31.795Z</td><td>FAILED — HTTP 521</td></tr><tr><td>S8</td><td>Solana JSON-RPC</td><td><code>getAccountInfo(EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm)</code></td><td>2026-12-07T15:49:32.737Z</td><td>ok</td></tr><tr><td>S9</td><td>CoinGecko API</td><td><code>/coins/markets?vs_currency=usd&category=meme&order=market_cap_desc&per_page=30&page=1&price_change_percentage=24h</code></td><td>2026-12-07T15:49:43.248Z</td><td>FAILED — HTTP 404</td></tr><tr><td>S10</td><td>CoinGecko API</td><td><code>/coins/markets?vs_currency=usd&category=meme-token&order=market_cap_desc&per_page=30&page=1&price_change_percentage=24h</code></td><td>2026-12-07T15:49:44.071Z</td><td>ok</td></tr></tbody></table>
+<hr>
+Powered by CoinGecko. On-chain pool data: CoinGecko On-Chain API / GeckoTerminal. Chain state: Solana mainnet JSON-RPC. Generated by solana-token-dd-agent.
+<footer>Powered by <a href="https://www.coingecko.com">CoinGecko</a> · Solana on-chain data via CoinGecko On-Chain API / GeckoTerminal · Chain state via Solana mainnet JSON-RPC · Generated by solana-token-dd-agent</footer>
+</body></html>
